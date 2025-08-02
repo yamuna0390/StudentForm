@@ -1,0 +1,179 @@
+<div id="pdfContent" class="container my-5" *ngIf="studentData">
+
+  <!--  sample head -->
+             <div class="card ">
+                    <div class="card-body heder-head">
+                        <div class="row ">
+                            <div class="col-sm-6">
+                                <div class="mb-4 pull-left">
+                                    <h3>Student Portfolio</h3>
+                                    <ul class="list list-unstyled mb-0 text-left">
+                                        <li>{{ studentData.name }}</li>
+                                        <li>Admission number 2311</li>
+                                        <li>Academic Year 2025-2026</li>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="mb-4 ">
+                                    <div class="text-sm-right">
+                                        <h4 class="invoice-color mb-2 mt-md-2">Sutram Solution Pvt Ltd</h4>
+                                      <span class="font-weight-semibold">Hyderabad</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                 
+                    </div>
+
+               </div>
+<br>
+  <!-- 👤 Student Info -->
+    <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+  <h5> Student Information </h5>
+  <hr />
+       <div class="table-responsive">
+           <table class="table table-lg">
+                 <tbody> 
+                  <tr>
+                      <td><strong>Name:</strong></td>
+                      <td> {{ studentData.name }}</td>
+                  </tr>
+                  <tr> 
+                    <td><strong>Age:</strong></td>
+                    <td>{{ studentData.age }}</td>
+                  </tr>
+                   <tr> 
+                    <td><strong>Grade:</strong> </td>
+                    <td>{{ studentData.grade }}</td>
+                  </tr>
+                   <tr> 
+                    <td><strong>Section:</strong> </td>
+                    <td>{{ studentData.section }}</td>
+                  </tr>
+                   <tr> 
+                    <td><strong>Aadhar:</strong> </td>
+                    <td>{{ studentData.aadhar }}</td>
+                  </tr>
+                   <tr> 
+                    <td> <strong>Phone:</strong> </td>
+                    <td>{{ studentData.phone }}</td>
+                  </tr>
+                   <tr> 
+                    <td><strong>Admission Date:</strong></td>
+                    <td>{{ studentData.admissiondate }}</td>
+                  </tr>
+                   <tr> 
+                    <td><strong>Address:</strong></td>
+                    <td>{{ studentData.address }}</td>
+                  </tr>
+                 </tbody>
+          </table>
+ </div>                   
+</div>
+</div>
+</div>
+  <!-- 💊 Health Info -->
+<div class="card">
+    <div class="card-body">
+       <div class="row">
+       <div class="col-sm-6">
+           <h5> Physical Health </h5>
+           <hr />
+           <div class="table-responsive">
+              <table class="table table-lg">
+                 <tbody> 
+                  <tr>
+                      <td><span>Height:  &nbsp;{{ studentData.health?.height }} cm</span></td>
+                      
+                  </tr>
+                  <tr>
+                    <td><span> Weight:  &nbsp;{{ studentData.health?.weight }} kg</span></td>
+                  
+                  </tr>
+                  <tr>
+                     <td><span> Vision: &nbsp; {{ studentData.health?.vision }}</span></td>
+                  
+                  </tr>
+                  <tr>
+                    <td><span>Immunisation:  &nbsp;{{ studentData.health?.immun }}</span></td>
+                  </tr>
+                 
+                 </tbody>
+            </table>
+            </div>
+         </div>   
+
+
+           <div class="col-sm-6">
+           <h5> Psychological Health </h5>
+           <hr />
+           <div class="table-responsive">
+              <table class="table table-lg">
+                 <tbody> 
+                  <tr>
+                      <td><span>Behavior: &nbsp;  {{ studentData.health?.behavior }}</span></td>
+                  </tr>
+                  <tr>
+                  
+                    <td><span>Confidence:  &nbsp;{{ studentData.health?.confidence }}</span></td>
+                  </tr>
+                  <tr>
+                    <td><span>Emotional: &nbsp; {{ studentData.health?.emotional }}</span></td>
+                  </tr>
+                  <tr>
+                
+                    <td><span>Learning: &nbsp; {{ studentData.health?.learning }}</span></td>
+                  </tr>
+                 
+                 </tbody>
+            </table>
+            </div>
+         </div>   
+         </div> 
+    </div>
+</div>
+
+
+  <!-- 📊 Attendance Chart -->
+   <div class="card">
+    <div class="card-body">
+       <div class="row">
+         <div class="col-sm-10">
+            <h4 class="mt-5"> Monthly Attendance Chart</h4>
+              <hr />
+             <canvas #attendanceChart></canvas>
+             </div>
+       </div>
+     </div>
+   </div>
+
+
+  <!-- 📊 Subject Scores Chart -->
+     <div class="card">
+    <div class="card-body">
+       <div class="row">
+         <div class="col-sm-10">
+             <h4 class="mt-5"> Subject Scores Chart</h4>
+             <hr />
+             <canvas #subjectChart></canvas>
+             </div>
+       </div>
+     </div>
+   </div>
+
+
+  <!-- 📥 PDF Download -->
+  <div class="text-center mt-4">
+    <button class="btn btn-success" (click)="downloadPDF()">Download PDF</button>
+  </div>
+</div>
+
+<div *ngIf="!studentData" class="text-center mt-5">
+  <h4>No student data available.</h4>
+</div>

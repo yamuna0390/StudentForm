@@ -1,0 +1,163 @@
+<div class="container"> 
+ <div class="row">
+    <div class="col-lg-6 bg-light border p-3">
+<div class="form-container mt-5" >
+  <h2>Student Registration Form</h2>
+
+  <form #studentForm="ngForm">
+
+    <!-- Basic Details -->
+<h4 class="section-title">🧑 Personal Information</h4>
+  <hr />
+    <div class="form-group">
+      <label>Full Name :</label>
+      <input type="text" class="form-control" name="name" [(ngModel)]="student.name" required />
+    </div>
+
+    <div class="form-group">
+      <label>Age :</label>
+      <input type="number" class="form-control" name="age" [(ngModel)]="student.age" required />
+    </div>
+
+    <div class="form-group">
+      <label>Grade :</label>
+        <select [(ngModel)]="student.grade" class="form-control" name ="grade">
+        <option value="" disabled selected>Select grade</option>
+        <option *ngFor="let g of [1,2,3,4,5,6,7,8,9,10]" [value]="g">{{ g }}</option>
+    </select></div>
+    <div class="form-group">
+      <label>Section :</label>
+        <select [(ngModel)]="student.section" class="form-control" name ="section">
+        <option value="" disabled selected>Select section</option>
+        <option *ngFor="let g of ['A','B','C','D','E','F','G']" [value]="g">{{ g }}</option>
+    </select></div>
+    <div class="form-group">
+      <label>Aadhar Number :</label>
+    <input type="number" [(ngModel)]="student.aadhar" class="form-control" placeholder="XXXX-XXXX-XXXX" name="aadhar"/>
+ 
+    </div>
+    <div class="form-group">
+        <label>Emergency contact :</label>
+           <input type="number" [(ngModel)]="student.phone" class="form-control" placeholder="Enter age" name="phone"/>
+  
+    </div>
+ <div class="form-group ">
+    <label>Date of Admission</label>
+    <input type="date" [(ngModel)]="student.admissiondate" class="form-control" name="adate"/>
+  </div>
+    <div class="form-group mb-3">
+    <label>Address</label>
+    <textarea [(ngModel)]="student.address" class="form-control" rows="3" name="address"></textarea>
+  </div>
+   <!-- Personal details  -->
+   <div class="row">
+    <div class="col-lg-6 "> <h5>Physical health</h5>   <hr /> 
+         <div class="form-group">
+            <label>Height:</label>
+            <input type="number" class="form-control" name="name" [(ngModel)]="health.height" />
+         </div>
+           <div class="form-group">
+            <label>Weight:</label>
+            <input type="number" class="form-control" name="name" [(ngModel)]="health.weight" />
+         </div>
+         <div class="form-group">
+            <label>Vision:</label>
+            <input type="text" class="form-control" name="name" [(ngModel)]="health.vision" />
+         </div>
+         <div class="form-group">
+            <label>Immunisation:</label>
+            <input type="text" class="form-control" name="name" [(ngModel)]="health.immun" />
+         </div>
+    </div>
+     <div class="col-lg-6 "> <h5>Psychological  health</h5> <hr />
+           <div class="form-group">
+               <label>Behavior :</label>
+               <select [(ngModel)]="health.behavior" class="form-control" name ="behavior">
+               <option value="" disabled selected>--  </option>
+               <option *ngFor="let b of ['calm','agressive','cooperative']" [value]="b">{{ b }}</option>
+               </select>
+           </div>
+             <div class="form-group">
+               <label>Confidence :</label>
+               <select [(ngModel)]="health.confidence" class="form-control" name ="behavior">
+               <option value="" disabled selected>--  </option>
+               <option *ngFor="let con of ['High','Low','Medium']" [value]="con">{{ con }}</option>
+               </select>
+           </div>
+              <div class="form-group">
+               <label>Learning Interest :</label>
+               <select [(ngModel)]="health.learning" class="form-control" name ="learning">
+               <option value="" disabled selected>--  </option>
+               <option *ngFor="let lern of ['Exellent','Low','Medium']" [value]="lern">{{ lern }}</option>
+               </select>
+           </div>
+               <div class="form-group">
+               <label>Emotional stability  :</label>
+               <select [(ngModel)]="health.emotional" class="form-control" name ="emotional">
+               <option value="" disabled selected>--  </option>
+               <option *ngFor="let lern of ['Exellent','Bad','Good']" [value]="lern">{{ lern }}</option>
+               </select>
+           </div>
+           
+    </div>
+    </div>
+
+    <!--Attendence -->
+    <h4 class="mt-4">Attendence percentage (0–100)</h4>
+ <div class="row">
+    <!-- Left Column -->
+    <div class="col-lg-6">
+      <div
+        class="subject-slider mb-3"
+        *ngFor="let month of months.slice(0, 6)"
+      >
+        <label>{{ month.name }}: {{ month.score }}</label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          [(ngModel)]="month.score"
+          [name]="month.name"
+          class="form-range"
+        />
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-6">
+      <div
+        class="subject-slider mb-3"
+        *ngFor="let month of months.slice(6, 12)"
+      >
+        <label>{{ month.name }}: {{ month.score }}</label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          [(ngModel)]="month.score"
+          [name]="month.name"
+          class="form-range"
+        />
+      </div>
+    </div>
+  </div>
+    <!-- Subject Scores -->
+    <h4 class="mt-4">Subject Marks (0–100)</h4>
+
+    <div class="subject-slider" *ngFor="let subject of subjects">
+      <label>{{ subject.name }}: {{ subject.score }}</label>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        [(ngModel)]="subject.score"
+        [name]="subject.name"
+        class="form-range"
+      />
+    </div>
+
+    <button class="btn btn-primary mt-4" (click)="submitForm()">Submit</button>
+  </form>
+</div></div>
+</div>
+</div>
